@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  [data-theme="obsidian"] {
+    --bg-primary: #090d0b;
+    --bg-secondary: #0f1512;
+    --bg-elevated: #141c18;
+    --bg-terminal: #070a08;
+    --text-primary: #edf3ef;
+    --text-secondary: #98aba0;
+    --text-muted: #5e7066;
+    --border-hairline: rgba(206, 232, 217, 0.11);
+    --border-strong: rgba(28, 231, 131, 0.35);
+    --accent: #1ce783;
+    --accent-hover: #2ef593;
+    --accent-soft: rgba(28, 231, 131, 0.1);
+    --accent-soft-strong: rgba(28, 231, 131, 0.18);
+    --accent-ink: #04190e;
+    --grid-line: rgba(28, 231, 131, 0.045);
+    color-scheme: dark;
+  }
+
+  [data-theme="paper"] {
+    --bg-primary: #f2f5f0;
+    --bg-secondary: #e8ede6;
+    --bg-elevated: #ffffff;
+    --bg-terminal: #101713;
+    --text-primary: #141f19;
+    --text-secondary: #485b50;
+    --text-muted: #788b80;
+    --border-hairline: rgba(20, 31, 25, 0.12);
+    --border-strong: rgba(16, 168, 92, 0.4);
+    --accent: #13b866;
+    --accent-hover: #0fa359;
+    --accent-soft: rgba(19, 184, 102, 0.11);
+    --accent-soft-strong: rgba(19, 184, 102, 0.2);
+    --accent-ink: #ffffff;
+    --grid-line: rgba(20, 31, 25, 0.045);
+    color-scheme: light;
+  }
+
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.font-display {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Architectural background grid */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle Hulu-inspired ambient glow */
+.hulu-glow {
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(28, 231, 131, 0.14) 0%,
+    rgba(28, 231, 131, 0.04) 40%,
+    transparent 72%
+  );
+}
+
+/* Blueprint overlay mode */
+.blueprint-outline * {
+  outline: 1px dashed rgba(28, 231, 131, 0.22) !important;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth fade-up */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom Range Slider */
+input[type="range"].hulu-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-hairline);
+  outline: none;
+}
+
+input[type="range"].hulu-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft-strong);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].hulu-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}

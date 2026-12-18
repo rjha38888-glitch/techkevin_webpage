@@ -1,0 +1,7 @@
+kevinmarketing — Localhost Details
+====================================
+URL: http://localhost:5173/
+Project Directory: C:\Users\rjha3\.gemini\antigravity\scratch\kevinmarketing
+Start Command (PowerShell):
+  Set-Location "C:\Users\rjha3\.gemini\antigravity\scratch\kevinmarketing"
+  npm.cmd run dev -- --port 5173
